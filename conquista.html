@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Conquista ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Georgia, serif;
+}
+
+/* Pantalla principal */
+.portada{
+    text-align:center;
+    z-index:100;
+}
+
+.titulo{
+    font-size:110px;
+    color:#ff8fc7;
+    font-style:italic;
+    text-shadow:
+    0 0 10px #ff8fc7,
+    0 0 20px #ff8fc7,
+    0 0 40px #ff8fc7,
+    0 0 80px #ff8fc7;
+    animation: aparecer 2s ease;
+}
+
+.subtitulo{
+    color:#d38bab;
+    margin-top:10px;
+    font-size:24px;
+    letter-spacing:2px;
+}
+
+.boton{
+    margin-top:35px;
+    padding:14px 35px;
+    font-size:18px;
+    border:2px solid #ff8fc7;
+    background:transparent;
+    color:#ff8fc7;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.boton:hover{
+    background:#ff8fc7;
+    color:black;
+}
+
+/* Mensajes */
+.mensaje{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:45px;
+    color:white;
+    text-align:center;
+    opacity:0;
+    transition:0.4s ease; /* Transición rápida para el ritmo de la canción */
+    text-shadow:
+    0 0 10px #ff8fc7,
+    0 0 20px #ff8fc7;
+}
+
+/* Corazones */
+.corazon{
+    position:absolute;
+    color:#ff66b2;
+    animation: flotar linear infinite;
+    user-select:none;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="portada" id="portada">
+
+    <div class="titulo">
+        Conquista
+    </div>
+
+    <div class="subtitulo">
+        Una historia que está por comenzar ❤️
+    </div>
+
+    <button class="boton" onclick="iniciar()">
+        ▶ Comenzar
+    </button>
+
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<audio id="audio">
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Corazones */
+
+for(let i=0;i<60;i++){
+
+    let corazon=document.createElement("div");
+
+    corazon.innerHTML="❤";
+
+    corazon.classList.add("corazon");
+
+    corazon.style.left=Math.random()*100+"vw";
+
+    corazon.style.fontSize=(15+Math.random()*25)+"px";
+
+    corazon.style.animationDuration=
+    (5+Math.random()*10)+"s";
+
+    corazon.style.animationDelay=
+    Math.random()*5+"s";
+
+    document.body.appendChild(corazon);
+}
+
+/* Inicio y Sincronización Ajustada al Video Corto */
+
+function iniciar(){
+
+    document.getElementById("portada").style.display="none";
+
+    let audio = document.getElementById("audio");
+    audio.play();
+
+    // Tiempos ajustados milimétricamente según el video de YouTube sin intro larga
+    let mensajes = [
+        { text: "Esa mirada me enamora", time: 0.5 },
+        { text: "Esa sonrisa encantadora", time: 4.0 },
+        { text: "Y me va hechizando su fragancia", time: 7.3 },
+        { text: "Me va matando la distancia", time: 10.6 },
+        { text: "Por no verla", time: 15.0 },
+        { text: "Por tenerla", time: 18.5 },
+        { text: "Quiero tenerla frente a frente", time: 22.0 },
+        { text: "No me la saco de la mente", time: 25.5 },
+        { text: "Robarle un beso de su boca", time: 28.5 },
+        { text: "A ver si así la vuelvo loca", time: 31.5 },
+        { text: "Pues la quiero", time: 34.5 },
+        { text: "Y me muero", time: 37.0 },
+        { text: "Mañana voy a conquistarla", time: 38.5 },
+        { text: "No pararé hasta enamorarla", time: 42.0 },
+        { text: "Y vengo con ganas de besarla", time: 45.5 },
+        { text: "Y con mis brazos abrigarla", time: 49.0 },
+        { text: "Y será mía", time: 52.0 },
+        { text: "Noche y día", time: 54.0 },
+        { text: "Mi alegría", time: 56.5 },
+        { text: "Mi consentida", time: 59.5 },
+        { text: "Chiquilla", time: 62.0 },
+        { text: "Quiero decirle lo que siento", time: 74.0 },
+        { text: "Que esperé tanto este momento", time: 77.5 },
+        { text: "La magia de un beso fugaz", time: 80.5 },
+        { text: "Para que se enamore más", time: 84.0 },
+        { text: "Ya no aguanto, la quiero tanto", time: 88.5 }
+    ];
+
+    let caja = document.getElementById("mensaje");
+
+    // Monitoreo del reproductor de audio
+    audio.addEventListener("timeupdate", () => {
+        let currentTime = audio.currentTime;
+        let activeMessage = "";
+
+        // Encontrar la frase correspondiente al segundo actual
+        for (let i = 0; i < mensajes.length; i++) {
+            if (currentTime >= mensajes[i].time) {
+                activeMessage = mensajes[i].text;
+            }
+        }
+
+        // Mostrar la nueva frase de forma fluida
+        if (activeMessage && caja.innerHTML !== activeMessage) {
+            caja.style.opacity = "0"; 
+            
+            setTimeout(() => {
+                caja.innerHTML = activeMessage;
+                caja.style.opacity = "1"; 
+            }, 200); 
+        }
+
+        // Ocultar el texto por completo tras la estrofa final
+        if (currentTime > 94.0) {
+            caja.style.opacity = "0";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
